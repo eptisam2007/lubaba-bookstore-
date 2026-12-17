@@ -29,6 +29,56 @@ a {
   color: #526b59;
   text-decoration: none;
 }
+/* Library design */
+
+.library-tools {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+.search-box {
+    width: 90%;
+    padding: 13px;
+    border: 1px solid #dce5d9;
+    border-radius: 12px;
+    font-size: 16px;
+    text-align: right;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.category-btn {
+    background: #e8efe5;
+    color: #35483e;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 900px;
+    margin: auto;
+    padding: 10px;
+}
+
+.book {
+    width: auto;
+    margin: 0;
+    border: 1px solid #e8e4d8;
+    box-shadow: 0 2px 8px #00000008;
+  }
+  
 </style>
 </head>
 <body>
