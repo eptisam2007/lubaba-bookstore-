@@ -130,7 +130,7 @@ a {
 
 <div class="book-grid">
   
-<div class="book">
+<div class="book" data-category="culture">
     <h3>على تخوم التفتّح</h3>
     <h4>خفايا النفس وأسرار الوجود</h4>
     <p>رحلة أدبية وفلسفية لاستكشاف خفايا النفس، والتأمل في الحياة والوجود وما وراء الأشياء.</p>
@@ -140,5 +140,40 @@ a {
 </div>
   <p><a href="index.html">العودة إلى الصفحة الرئيسية</a></p>
 </main>
+<script>
+const searchInput = document.getElementById("bookSearch");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const books = document.querySelectorAll(".book");
+
+let selectedCategory = "all";
+
+function filterBooks() {
+    const searchText = searchInput.value.trim().toLowerCase();
+
+    books.forEach(book => {
+        const category = book.dataset.category;
+        const text = book.textContent.toLowerCase();
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category === selectedCategory;
+
+        const matchesSearch = text.includes(searchText);
+
+        book.style.display =
+            matchesCategory && matchesSearch ? "block" : "none";
+    });
+}
+
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+        filterBooks();
+    });
+});
+
+searchInput.addEventListener("input", filterBooks);
+  </script>
+  
 </body>
 </html>
